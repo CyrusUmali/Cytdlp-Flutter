@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cytdlp – Download for Android</title>
+<meta name="description" content="Cytdlp is a free Android app that saves videos as MP4 or MP3 right on your phone. Download the APK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/devices.min.css">
+<style>
+:root{
+  --bg:#FBF6E6;--warm:#F7EBBD;--grid:rgba(0,0,0,.06);--surface:#FFFCF4;
+  --ink:#1A1A1A;--soft:#5C5547;--accent:#E8590C;--deep:#B8480F;--ashadow:#F4B98A;
+  --green:#2C5B4B;--gshadow:#8FB3A5;--mint:#E3EFE9;--peach:#FDEBDF;--hi:#F6B800;--hard:#1A1A1A;
+  --sans:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14110B;--warm:#221C0F;--grid:rgba(255,255,255,.05);--surface:#1F1B12;
+    --ink:#F1E9D6;--soft:#B4AA94;--accent:#F06A1C;--deep:#F59A5B;--ashadow:#6A3412;
+    --green:#3E7A65;--gshadow:#1F3A30;--mint:#18261F;--peach:#2A1C12;--hard:#000;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14110B;--warm:#221C0F;--grid:rgba(255,255,255,.05);--surface:#1F1B12;
+  --ink:#F1E9D6;--soft:#B4AA94;--accent:#F06A1C;--deep:#F59A5B;--ashadow:#6A3412;
+  --green:#3E7A65;--gshadow:#1F3A30;--mint:#18261F;--peach:#2A1C12;--hard:#000;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;color:var(--ink);font:400 17px/1.5 var(--sans);
+  background:
+    linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(135deg,var(--warm),var(--bg) 45%);
+  background-color:var(--bg);min-height:100vh;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+.eyebrow{font:700 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--deep);margin:0 0 10px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;text-decoration:none;margin-right:auto}
+.logo{width:36px;height:36px;border:2px solid var(--ink);background:var(--surface);display:grid;place-items:center}
+.logo svg{width:20px;height:20px;stroke:var(--accent)}
+nav a.l{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:7px 10px;border:2px solid transparent}
+nav a.l:hover{border-color:var(--ink);background:var(--hi);color:#1A1A1A}
+#theme{width:38px;height:38px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+#theme svg{width:18px;height:18px}
+@media(max-width:620px){nav a.l{display:none}}
+
+/* cards + buttons */
+.card{position:relative;background:var(--surface);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ashadow);padding:34px 28px 28px}
+.card.g{box-shadow:6px 6px 0 var(--gshadow)}
+.tag{position:absolute;top:-14px;left:16px;padding:4px 10px;background:var(--accent);color:#fff;border:2px solid var(--ink);font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.card.g .tag{background:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);
+  font:700 16px var(--sans);text-decoration:none;box-shadow:4px 4px 0 var(--hard);transition:transform .07s,box-shadow .07s;cursor:pointer}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--hard)}
+.btn.p{background:var(--accent);color:#fff}
+.btn.h{background:var(--hi);color:#1A1A1A}
+.btn svg{width:19px;height:19px}
+
+/* hero */
+.hero{padding:56px 0 24px}
+.hero .card{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding-top:40px}
+h1{font:800 clamp(2.5rem,7vw,4.4rem)/1 var(--sans);margin:0 0 14px;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--soft);max-width:30em;margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+.meta{font:500 12px/1.6 var(--mono);color:var(--soft);margin:0}
+
+/* device frame (devices.css) – scaled with --s, hard shadow to match the cards */
+.phone-wrap{--s:.7;width:calc(404px*var(--s));height:calc(862px*var(--s));margin:0 auto;filter:drop-shadow(8px 8px 0 var(--ashadow))}
+.phone-wrap .device{transform:scale(var(--s));transform-origin:0 0}
+@media(max-width:820px){.hero .card{grid-template-columns:1fr}.phone-wrap{--s:.62;margin-top:8px}}
+
+/* sections */
+section{padding:44px 0 8px}
+h2{font:800 clamp(1.8rem,4vw,2.4rem)/1.1 var(--sans);margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 30px;max-width:36em}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.fb{padding:18px;border:1.5px dashed var(--accent);background:var(--peach)}
+.fb.m{border-color:var(--green);background:var(--mint)}
+.fb h3{font:700 18px/1.2 var(--sans);margin:0 0 6px}
+.fb p{margin:0;font-size:15px;color:var(--soft)}
+
+/* downloads */
+.dl{display:grid;gap:16px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;padding:16px;border:2px solid var(--ink);background:var(--bg)}
+.row.rec{background:var(--peach)}
+.row h3{margin:0;font:700 19px var(--sans)}
+.row p{margin:2px 0 0;font:500 12px var(--mono);color:var(--soft)}
+.badge{display:inline-block;margin-left:8px;padding:2px 8px;background:var(--green);color:#fff;font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+.hash{margin:18px 0 0;font:500 11px/1.6 var(--mono);color:var(--soft);word-break:break-all}
+
+/* install */
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+ol.steps li::before{content:counter(s);width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--ink);background:var(--hi);color:#1A1A1A;font:800 20px var(--sans);box-shadow:3px 3px 0 var(--hard)}
+ol.steps b{display:block;font-size:18px}
+ol.steps span{color:var(--soft);font-size:15px}
+
+/* faq */
+details{border:2px solid var(--ink);background:var(--surface);margin-bottom:12px}
+summary{cursor:pointer;padding:14px 16px;font:700 17px var(--sans);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:700 20px var(--mono);color:var(--accent)}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 16px 16px;color:var(--soft);font-size:16px}
+
+footer{margin-top:56px;border-top:2px solid var(--ink);background:var(--bg);padding:26px 0;font:500 12px/1.7 var(--mono);color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+   
+      <img src="./assets/splash_logo.png" alt="" style="height: 48px; width: 48px;">
+      
+      Cytdlp
+    </a>
+    <a class="l" href="#features">Features</a>
+    <a class="l" href="#download">Download</a>
+    <a class="l" href="#install">Install</a>
+    <a class="l" href="#faq">FAQ</a>
+    <button id="theme" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="card">
+      <span class="tag">Android app</span>
+      <div>
+        <p class="eyebrow">Runs on your phone · no server</p>
+        <h1>Grab any video.</h1>
+        <p class="lead">Paste a YouTube link, pick a quality, and save it as MP4 or MP3. Everything happens on your phone.</p>
+        <div class="cta">
+          <!-- EDIT: path to your APK -->
+          <a class="btn p" href="downloads/cytdlp-arm64-v8a.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M6 11l6 6 6-6M5 20h14"/></svg>
+            Download for Android
+          </a>
+          <a class="btn" href="#install">How to install</a>
+        </div>
+        <p class="meta">Version 1.0.0 · Android 10 or newer · Free</p>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="device device-google-pixel-6-pro device-black">
+          <div class="device-frame">
+            <!-- EDIT: your screenshot (any phone screenshot works; about 9:19.5 fits best) -->
+            <img class="device-screen" src="assets/screenshot.png" alt="The Cytdlp app showing a video ready to download"
+                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 376 816%22%3E%3Crect width=%22376%22 height=%22816%22 fill=%22%23FBF6E6%22/%3E%3Ctext x=%22188%22 y=%22402%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2215%22 fill=%22%231A1A1A%22%3EAdd your screenshot%3C/text%3E%3Ctext x=%22188%22 y=%22428%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2212%22 fill=%22%235C5547%22%3Eassets/screenshot-home.png%3C/text%3E%3C/svg%3E'">
+          </div>
+          <div class="device-stripe"></div>
+          <div class="device-header"></div>
+          <div class="device-sensors"></div>
+          <div class="device-btns"></div>
+          <div class="device-power"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <h2>Made for quick saves</h2>
+    <p class="sub">A small app that does one job and stays out of your way.</p>
+    <div class="feat">
+      <div class="fb"><h3>Video or MP3</h3><p>Save the full video as MP4, or just the sound as MP3. Choose the quality before you start.</p></div>
+      <div class="fb m"><h3>Floating bubble</h3><p>Copy a link in any app, tap the bubble, and the download options pop up right where you are.</p></div>
+      <div class="fb m"><h3>Share to save</h3><p>Use the Share button in YouTube and pick Cytdlp. The link is filled in for you.</p></div>
+      <div class="fb"><h3>Works on-device</h3><p>No account and no server. Files go straight to your Downloads folder, and a Downloads tab keeps the list.</p></div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download">
+    <h2>Get the APK</h2>
+    <p class="sub">One file that works on almost every phone made in the last several years.</p>
+    <div class="card g">
+      <span class="tag">Downloads</span>
+      <div class="dl">
+        <!-- EDIT: file names and sizes -->
+        <div class="row rec">
+          <div><h3>Cytdlp for Android</h3><p>Version 1.0.0 · about 40 MB · Android 10 or newer</p></div>
+          <a class="btn p" href="downloads/Cytdlp.apk" download>Download APK</a>
+        </div>
+      </div>
+      <!-- EDIT: paste the output of `certutil -hashfile <file> SHA256` -->
+      <p class="hash">SHA-256: paste checksum here</p>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section id="install">
+    <h2>Install in four steps</h2>
+    <p class="sub">The app isn’t on Google Play, so Android asks for one extra permission the first time.</p>
+    <div class="card">
+      <span class="tag">Install</span>
+      <ol class="steps">
+        <li><div><b>Download the APK</b><span>Use the button above and wait for it to finish.</span></div></li>
+        <li><div><b>Allow installs from this browser</b><span>Open the file. If Android asks, switch on “Install unknown apps” for your browser, then go back.</span></div></li>
+        <li><div><b>Tap Install, then Open</b><span>If Play Protect shows a warning, choose “Install anyway”. It appears for any app that isn’t from the Play Store.</span></div></li>
+        <li><div><b>Optional: turn on the bubble</b><span>In the app, open the ⋯ menu, choose “Start floating bubble”, and allow “Display over other apps”.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2>Questions</h2>
+    <p class="sub">The short answers.</p>
+    <details>
+      <summary>Will it work on my phone?</summary>
+      <p>It needs Android 10 or newer on a 64-bit phone, which covers nearly every phone sold in the last several years.</p>
+    </details>
+    <details>
+      <summary>Why isn’t it on Google Play?</summary>
+      <p>Apps that download from YouTube are usually not allowed on the Play Store, so this is a direct download.</p>
+    </details>
+    <details>
+      <summary>Is it safe to install?</summary>
+      <p>Only install the file from this page. Compare its SHA-256 checksum with the one listed above to make sure it wasn’t changed on the way to you.</p>
+    </details>
+    <details>
+      <summary>How do I update it?</summary>
+      <p>If downloads stop working, open the ⋯ menu in the app and choose “Update yt-dlp”. For a new version of the app itself, download the new APK here and install it over the old one.</p>
+    </details>
+    <details>
+      <summary>What am I allowed to download?</summary>
+      <p>Only videos you own or have permission to save. Respect each site’s terms of service and the copyright laws where you live.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Cytdlp · Built with Flutter, yt-dlp and ffmpeg.<br>
+    Not affiliated with YouTube or Google.
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.dataset.theme = saved; } catch (e) {}
+  document.getElementById('theme').addEventListener('click', function () {
+    var dark = root.dataset.theme
+      ? root.dataset.theme === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
